@@ -180,48 +180,10 @@
 </head>
 
 <body>
-    <section id="navbar">
-        <nav class="navbar navbar-expand-lg navbar-light" style="margin-top: 0">
-            <div class="container">
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-                    data-bs-target="#navbarTogglerDemo02" aria-controls="navbarTogglerDemo02" aria-expanded="false"
-                    aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div id="navbar-imgWrapper" class="col">
-                    <a class="navbar-brand" href="#">
-                        <img id="logo-dindikbud"
-                            src="{{ asset('assetadmin/asset/logo_dindikbud-removebg-preview.png') }}" alt="Logo"
-                            class="d-inline-block align-text-top" />
-                    </a>
-                </div>
-                <!-- <div id="navbar-menusWrapper" class="col"> -->
-                <ul class="nav justify-content-end navbar-nav collapse navbar-collapse" id="navbarTogglerDemo02">
-                    <li id="navbar-menusWrapper-beranda" class="nav-item">
-                        <a class="nav-link active" aria-current="page" href="/" style="font-weight: 500">BERANDA</a>
-                    </li>
-                    <li id="navbar-menusWrapper-informasi" class="nav-item">
-                        <a class="nav-link active" href="/information" style="font-weight: 500">INFORMASI</a>
-                    </li>
-                    <li id="navbar-menusWrapper-kontakKami" class="nav-item">
-                        <a class="nav-link active" href="/contact" style="font-weight: 500">KONTAK KAMI</a>
-                    </li>
-                    <li id="navbar-menusWrapper-masuk" class="nav-item">
-                        <a class="nav-link active" href="/login" style="font-weight: 500">MASUK</a>
-                    </li>
-                    <li id="navbar-menusWrapper-daftar" class="nav-item">
-                        <a class="nav-link active" href="/signup"
-                            style="font-weight: 500; color: rgba(65, 188, 197, 1)">DAFTAR</a>
-                    </li>
-                </ul>
-                <!-- </div> -->
-            </div>
-        </nav>
-        <hr style="height: 5px; background-color: #ff4000; opacity: 0.75; margin-top: 0; margin-bottom: 0" />
-    </section>
+    @include('user.partials.navbar', ['active' => 'signup'])
     <!-- <section id="content"> -->
     <section id="content"
-        style="background-image: url('/landmark\ cilegon\ ke3.jpg'); background-repeat: no-repeat; background-position: center center; background-size: 100% 100%">
+        style="background-image: url('{{ asset('assetadmin/asset/landmark-cilegon-ke3.jpg') }}'); background-repeat: no-repeat; background-position: center center; background-size: 100% 100%">
         <div class="container contentWrapper">
             <div class="row">
                 <div class="col-md-6 d-flex flex-column align-items-center justify-content-center">
@@ -236,30 +198,47 @@
                 </div>
                 <div class="col-md-2"></div>
                 <div id="formSignUp" class="col-md">
-                    <div class="row">
-                        <h2 id="formSignUp-label">DAFTAR</h2>
-                    </div>
-                    <div class="form-floating mt-3 mb-3 row">
-                        <input type="text" class="form-control" id="floatingSchoolName"
-                            placeholder="name@example.com" />
-                        <label id="schoolName" for="floatingInput" style="color: black">Nama Sekolah</label>
-                    </div>
-                    <div class="form-floating mb-3 row">
-                        <input type="email" class="form-control" id="floatingInput" placeholder="name@example.com" />
-                        <label id="email" for="floatingInput" style="color: black">Email</label>
-                    </div>
-                    <div class="form-floating mb-4 row">
-                        <input type="password" class="form-control" id="floatingPassword" placeholder="Password" />
-                        <label id="password" for="floatingPassword" style="color: black">Password</label>
-                    </div>
-                    <div id="formSignUp-buttonSignUp" class="row" style="margin-top: 1rem">
-                        <button id="formSignUp-buttonSignUp-signUp" type="button" class="btn btn-secondary">
-                            <strong>Daftar</strong>
-                        </button>
-                    </div>
-                    <div id="formSignUp-textSignUp" class="row" style="margin-top: 1rem">
-                        <p>Sudah punya akun? <a href="/login">Masuk</a></p>
-                    </div>
+                    <form method="POST" action="{{ route('signup.store') }}">
+                        @csrf
+                        <div class="row">
+                            <h2 id="formSignUp-label">DAFTAR</h2>
+                        </div>
+                        @if ($errors->any())
+                            <div class="alert alert-danger py-2 small">
+                                @foreach ($errors->all() as $error)
+                                    <div>{{ $error }}</div>
+                                @endforeach
+                            </div>
+                        @endif
+                        <div class="form-floating mt-3 mb-3 row">
+                            <input type="text" class="form-control" id="floatingSchoolName" name="name"
+                                value="{{ old('name') }}" placeholder="Nama Sekolah" required autofocus />
+                            <label id="schoolName" for="floatingSchoolName" style="color: black">Nama Sekolah</label>
+                        </div>
+                        <div class="form-floating mb-3 row">
+                            <input type="email" class="form-control" id="floatingInput" name="email"
+                                value="{{ old('email') }}" placeholder="name@example.com" required />
+                            <label id="email" for="floatingInput" style="color: black">Email</label>
+                        </div>
+                        <div class="form-floating mb-3 row">
+                            <input type="password" class="form-control" id="floatingPassword" name="password"
+                                placeholder="Password" minlength="8" required />
+                            <label id="password" for="floatingPassword" style="color: black">Password (min. 8 karakter)</label>
+                        </div>
+                        <div class="form-floating mb-4 row">
+                            <input type="password" class="form-control" id="floatingPasswordConfirm"
+                                name="password_confirmation" placeholder="Ulangi password" minlength="8" required />
+                            <label for="floatingPasswordConfirm" style="color: black">Ulangi Password</label>
+                        </div>
+                        <div id="formSignUp-buttonSignUp" class="row" style="margin-top: 1rem">
+                            <button id="formSignUp-buttonSignUp-signUp" type="submit" class="btn btn-secondary">
+                                <strong>Daftar</strong>
+                            </button>
+                        </div>
+                        <div id="formSignUp-textSignUp" class="row" style="margin-top: 1rem">
+                            <p>Sudah punya akun? <a href="{{ route('login') }}">Masuk</a></p>
+                        </div>
+                    </form>
                 </div>
             </div>
         </div>
@@ -267,12 +246,6 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
         crossorigin="anonymous"></script>
-    <script>
-        document.getElementById('formSignUp-buttonSignUp-signUp').addEventListener('click', function () {
-            window.location.href = '/2. loginPage/2. after layout/2. button login/loginPage.html';
-            alert('akun anda berhasil dibuat')
-        });
-    </script>
 </body>
 
 </html>

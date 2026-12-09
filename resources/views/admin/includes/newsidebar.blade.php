@@ -1,79 +1,78 @@
+@php
+    $bukaForm = request()->is('form-*');
+    $bukaTabel = request()->is('tabel-*');
+    $aktif = fn (string $pola) => request()->is($pola) ? 'active' : '';
+@endphp
+
 <ul class="navbar-nav bg-gradient-primary sidebar sidebar-dark accordion" id="accordionSidebar">
 
-    <!-- Sidebar - Brand -->
-    <a class="sidebar-brand d-flex align-items-center justify-content-center" href="/">
+    <a class="sidebar-brand d-flex align-items-center justify-content-center" href="{{ route('dashboard') }}">
         <div class="sidebar-brand-icon">
-            <!-- <div class="sidebar-brand-icon rotate-n-15"> -->
-            <!-- <i class="fas fa-laugh-wink"></i> -->
             <img src="{{ asset('assetadmin/asset/Lambang_Kota_Cilegon-removebg-preview.png') }}" width="50rem" alt="">
         </div>
         <div id="titleJudul" class="sidebar-brand-text mx-6">E-Sekolahku</div>
     </a>
 
-    <!-- Divider -->
     <hr class="sidebar-divider my-0">
 
-    <!-- Nav Item - Dashboard -->
-    <li class="nav-item active">
-        <a class="nav-link" href="/">
+    <li class="nav-item {{ $aktif('dashboard') }}">
+        <a class="nav-link" href="{{ route('dashboard') }}">
             <i class="fas fa-fw fa-tachometer-alt"></i>
             <span>Beranda</span></a>
     </li>
 
-    <!-- Divider -->
     <hr class="sidebar-divider">
 
-    <!-- Heading -->
-    <div class="sidebar-heading">
-        Menu
-    </div>
+    <div class="sidebar-heading">Menu</div>
 
-    <!-- Nav Item - Pages Collapse Menu -->
-    <li class="nav-item">
-        <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseTwo" aria-expanded="true"
-            aria-controls="collapseTwo">
+    <li class="nav-item {{ $bukaForm ? 'active' : '' }}">
+        <a class="nav-link {{ $bukaForm ? '' : 'collapsed' }}" href="#" data-toggle="collapse"
+            data-target="#collapseForm" aria-expanded="{{ $bukaForm ? 'true' : 'false' }}" aria-controls="collapseForm">
             <i class="fas fa-fw fa-folder"></i>
             <span>Form</span>
         </a>
-        <div id="collapseTwo" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionSidebar">
+        <div id="collapseForm" class="collapse {{ $bukaForm ? 'show' : '' }}" data-parent="#accordionSidebar">
             <div class="bg-white py-2 collapse-inner rounded">
                 <h6 class="collapse-header">Form</h6>
-                <a class="collapse-item" href="/form-alternatif">Alternatif</a>
-                <a class="collapse-item" href="/form-kriteria">Kriteria</a>
-                <a class="collapse-item" href="/form-mkeputusan">Matriks Keputusan</a>
+                <a class="collapse-item {{ $aktif('form-alternatif') }}" href="/form-alternatif">Alternatif</a>
+                <a class="collapse-item {{ $aktif('form-kriteria') }}" href="/form-kriteria">Kriteria</a>
+                <a class="collapse-item {{ $aktif('form-mkeputusan') }}" href="/form-mkeputusan">Matriks Keputusan</a>
+                <a class="collapse-item {{ $aktif('form-matriks-massal') }}" href="/form-matriks-massal">Input Matriks Massal</a>
             </div>
         </div>
     </li>
 
-    <!-- Nav Item - Utilities Collapse Menu -->
-    <li class="nav-item">
-        <a class="nav-link collapsed" href="#" data-toggle="collapse" data-target="#collapseUtilities"
-            aria-expanded="true" aria-controls="collapseUtilities">
+    <li class="nav-item {{ $bukaTabel ? 'active' : '' }}">
+        <a class="nav-link {{ $bukaTabel ? '' : 'collapsed' }}" href="#" data-toggle="collapse"
+            data-target="#collapseTabel" aria-expanded="{{ $bukaTabel ? 'true' : 'false' }}" aria-controls="collapseTabel">
             <i class="fas fa-fw fa-table"></i>
             <span>Tabel</span>
         </a>
-        <div id="collapseUtilities" class="collapse" aria-labelledby="headingUtilities" data-parent="#accordionSidebar">
+        <div id="collapseTabel" class="collapse {{ $bukaTabel ? 'show' : '' }}" data-parent="#accordionSidebar">
             <div class="bg-white py-2 collapse-inner rounded">
                 <h6 class="collapse-header">Tabel</h6>
-                <a class="collapse-item" href="/tabel-alternatif">Alternatif</a>
-                <a class="collapse-item" href="/tabel-kriteria">Kriteria</a>
-                <a class="collapse-item" href="/tabel-mkeputusan">Matriks Keputusan</a>
-                <a class="collapse-item" href="/tabel-normalisasi">Normalisasi</a>
-                <a class="collapse-item" href="/tabel-optimasi">Optimasi</a>
-                <a class="collapse-item" href="/tabel-rangking">Perangkingan</a>
+                <a class="collapse-item {{ $aktif('tabel-alternatif') }}" href="/tabel-alternatif">Alternatif</a>
+                <a class="collapse-item {{ $aktif('tabel-kriteria') }}" href="/tabel-kriteria">Kriteria</a>
+                <a class="collapse-item {{ $aktif('tabel-mkeputusan') }}" href="/tabel-mkeputusan">Matriks Keputusan</a>
+                <a class="collapse-item {{ $aktif('tabel-normalisasi') }}" href="/tabel-normalisasi">Normalisasi</a>
+                <a class="collapse-item {{ $aktif('tabel-optimasi') }}" href="/tabel-optimasi">Optimasi</a>
+                <a class="collapse-item {{ $aktif('tabel-rangking') }}" href="/tabel-rangking">Perangkingan</a>
             </div>
         </div>
     </li>
 
-    <!-- Divider -->
     <hr class="sidebar-divider my-0">
 
-    {{-- <li class="nav-item">
-        <a class="nav-link" href="index.html" data-target="#collapseUtilities" aria-expanded="true"
-            aria-controls="collapseUtilities">
-            <!-- <i class="fas fa-fw fa-wrench"></i> -->
-            <i class="fas fa-fw fa-cog"></i>
+    <li class="nav-item">
+        <a class="nav-link" href="#" data-toggle="modal" data-target="#logoutModal">
+            <i class="fas fa-fw fa-sign-out-alt"></i>
             <span>Logout</span>
         </a>
-    </li> --}}
+    </li>
+
+    <hr class="sidebar-divider d-none d-md-block">
+
+    <div class="text-center d-none d-md-inline">
+        <button class="rounded-circle border-0" id="sidebarToggle"></button>
+    </div>
 </ul>

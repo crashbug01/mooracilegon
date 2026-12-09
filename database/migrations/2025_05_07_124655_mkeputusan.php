@@ -3,6 +3,7 @@
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\DB;
 
 return new class extends Migration {
     /**
@@ -18,9 +19,13 @@ return new class extends Migration {
             $table->timestamp('created_at')->nullable();
             $table->timestamp('updated_at')->nullable();
 
+            $table->unique(['id_alternatif', 'id_kriteria']);
+
             $table->foreign('id_alternatif')->references('id_alternatif')->on('alternatif')->onDelete('cascade')->onUpdate('cascade');
             $table->foreign('id_kriteria')->references('id_kriteria')->on('kriteria')->onDelete('cascade')->onUpdate('cascade');
         });
+
+        DB::statement('DROP VIEW IF EXISTS tkeputusan');
 
         DB::statement("
     CREATE VIEW tkeputusan AS
@@ -42,6 +47,7 @@ return new class extends Migration {
      */
     public function down(): void
     {
-        //
+        DB::statement('DROP VIEW IF EXISTS tkeputusan');
+        Schema::dropIfExists('mkeputusan');
     }
 };

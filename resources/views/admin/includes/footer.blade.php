@@ -1,7 +1,7 @@
 <footer class="sticky-footer bg-white mt-auto">
     <div class="container my-auto">
         <div class="copyright text-center my-auto">
-            <span>Copyright &copy; Your Website 2020</span>
+            <span>&copy; {{ date('Y') }} E-Sekolahku &middot; Dinas Pendidikan dan Kebudayaan Kota Cilegon</span>
         </div>
     </div>
 </footer>

@@ -1,142 +1,149 @@
-<!DOCTYPE html>
-<html lang="en">
+@extends('admin.layouts.app')
 
-<head>
+@section('title', 'Beranda')
 
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="description" content="">
-    <meta name="author" content="">
+@section('content')
+    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+        <h1 class="h3 mb-0 text-gray-800">Ringkasan</h1>
+    </div>
 
-    <title>Admin - Beranda</title>
-
-    <!-- Custom fonts for this template-->
-    <link href="{{ asset('assetadmin/vendor/fontawesome-free/css/all.min.css') }}" rel="stylesheet" type="text/css">
-    <link
-        href="https://fonts.googleapis.com/css?family=Nunito:200,200i,300,300i,400,400i,600,600i,700,700i,800,800i,900,900i"
-        rel="stylesheet">
-
-    <!-- Custom styles for this template-->
-    <link href="{{ asset('assetadmin/css/sb-admin-2.min.css') }}" rel="stylesheet">
-
-    <!-- Custom styles for this page -->
-    <link href="{{ asset('assetadmin/vendor/datatables/dataTables.bootstrap4.min.css') }}" rel="stylesheet">
-
-</head>
-
-<body id="page-top">
-
-    <!-- Page Wrapper -->
-    <div id="wrapper">
-
-        <!-- Sidebar -->
-        @include('admin.includes.newsidebar')
-        <!-- End of Sidebar -->
-
-        <!-- Content Wrapper -->
-        <div id="content-wrapper" class="d-flex flex-column">
-
-            <!-- Main Content -->
-            <div id="content">
-
-                <!-- Topbar -->
-                @include('admin.includes.topbar')
-                <!-- End of Topbar -->
-
-                <!-- Begin Page Content -->
-                <div class="container-fluid">
-                    <div class="card shadow mb-4">
-                        <div class="card-header py-3">
-                            <h6 class="m-0 font-weight-bold text-primary text-center">Form Kriteria</h6>
-                        </div>
-                        <div class="card-body">
-                            <form action="" method="POST">
-                                @csrf
-                                <div class="row">
-                                    <div class="col-md-6 mb-3">
-                                        <label for="nama_kriteria">Nama Kriteria</label>
-                                        <br>
-                                        <input type="text" name="nama_kriteria" required class="form-control">
-                                    </div>
-                                    <div class="col-md-6 mb-3">
-                                        <label for="bobot">Bobot</label>
-                                        <br>
-                                        <input type="number" step="0.01" name="bobot" required class="form-control">
-                                    </div>
-                                    <div class="col-md-12 mb-3">
-                                        <label for="sifat">Sifat</label>
-                                        <br>
-                                        <select name="sifat" id="jumlahKelas" class="form-control">
-                                            <option value="">benefit</option>
-                                            <option value="">cost</option>
-                                        </select>
-                                    </div>
-                                </div>
-                            </form>
+    {{-- Kartu ringkasan --}}
+    <div class="row">
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-primary shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="text-xs font-weight-bold text-primary text-uppercase mb-1">Jumlah Sekolah</div>
+                    <div class="h5 mb-0 font-weight-bold text-gray-800">{{ $totalAlternatif }}</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card border-left-info shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="text-xs font-weight-bold text-info text-uppercase mb-1">Jumlah Kriteria</div>
+                    <div class="h5 mb-0 font-weight-bold text-gray-800">{{ $totalKriteria }}</div>
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card {{ $bobotSeimbang ? 'border-left-success' : 'border-left-warning' }} shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="text-xs font-weight-bold {{ $bobotSeimbang ? 'text-success' : 'text-warning' }} text-uppercase mb-1">Total Bobot</div>
+                    <div class="h5 mb-0 font-weight-bold text-gray-800">{{ $totalBobot }}</div>
+                    @unless ($bobotSeimbang)
+                        <div class="small text-muted mt-1">Sebaiknya bernilai 1</div>
+                    @endunless
+                </div>
+            </div>
+        </div>
+        <div class="col-xl-3 col-md-6 mb-4">
+            <div class="card {{ $kosong->isEmpty() && $totalSel > 0 ? 'border-left-success' : 'border-left-warning' }} shadow h-100 py-2">
+                <div class="card-body">
+                    <div class="text-xs font-weight-bold {{ $kosong->isEmpty() && $totalSel > 0 ? 'text-success' : 'text-warning' }} text-uppercase mb-1">Kelengkapan Matriks</div>
+                    <div class="row no-gutters align-items-center">
+                        <div class="col-auto"><div class="h5 mb-0 mr-3 font-weight-bold text-gray-800">{{ $persenTerisi }}%</div></div>
+                        <div class="col">
+                            <div class="progress progress-sm mr-2">
+                                <div class="progress-bar bg-info" role="progressbar" style="width: {{ $persenTerisi }}%"
+                                    aria-valuenow="{{ $persenTerisi }}" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
                         </div>
                     </div>
-                </div>
-                <!-- /.container-fluid -->
-
-            </div>
-            <!-- End of Main Content -->
-
-            <!-- Footer -->
-            @include('admin.includes.footer')
-            <!-- End of Footer -->
-
-        </div>
-        <!-- End of Content Wrapper -->
-
-    </div>
-    <!-- End of Page Wrapper -->
-
-    <!-- Scroll to Top Button-->
-    <a class="scroll-to-top rounded" href="#page-top">
-        <i class="fas fa-angle-up"></i>
-    </a>
-
-    <!-- Logout Modal-->
-    <div class="modal fade" id="logoutModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
-        aria-hidden="true">
-        <div class="modal-dialog" role="document">
-            <div class="modal-content">
-                <div class="modal-header">
-                    <h5 class="modal-title" id="exampleModalLabel">Ready to Leave?</h5>
-                    <button class="close" type="button" data-dismiss="modal" aria-label="Close">
-                        <span aria-hidden="true">×</span>
-                    </button>
-                </div>
-                <div class="modal-body">Select "Logout" below if you are ready to end your current session.</div>
-                <div class="modal-footer">
-                    <button class="btn btn-secondary" type="button" data-dismiss="modal">Cancel</button>
-                    <a class="btn btn-primary" href="#">Logout</a>
+                    <div class="small text-muted mt-1">{{ $terisi }} dari {{ $totalSel }} sel terisi</div>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Bootstrap core JavaScript-->
-    <script src="{{ asset('assetadmin/vendor/jquery/jquery.min.js') }}"></script>
-    <script src="{{ asset('assetadmin/vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+    {{-- Peringatan data belum lengkap --}}
+    @if ($totalAlternatif === 0 || $totalKriteria === 0)
+        <div class="alert alert-info">
+            Mulai dengan menambahkan <a href="/form-kriteria">kriteria</a> dan <a href="/form-alternatif">alternatif</a>,
+            lalu isi nilainya melalui <a href="/form-matriks-massal">input matriks massal</a>.
+        </div>
+    @elseif ($kosong->isNotEmpty())
+        <div class="alert alert-warning">
+            <strong>Matriks keputusan belum lengkap.</strong>
+            Sekolah yang nilainya kurang akan mendapat peringkat yang tidak sebanding.
+            <a href="/form-matriks-massal" class="alert-link">Lengkapi sekarang</a>.
+            <ul class="mb-0 mt-2 small">
+                @foreach ($kosong->take(8) as $sel)
+                    <li>{{ $sel->nama_alternatif }}: belum ada nilai untuk {{ $sel->nama_kriteria }}</li>
+                @endforeach
+                @if ($kosong->count() > 8)
+                    <li>dan {{ $kosong->count() - 8 }} sel lainnya.</li>
+                @endif
+            </ul>
+        </div>
+    @endif
 
-    <!-- Core plugin JavaScript-->
-    <script src="{{ asset('assetadmin/vendor/jquery-easing/jquery.easing.min.js') }}"></script>
+    {{-- Peringkat --}}
+    <div class="row">
+        <div class="col-xl-7 col-lg-7">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3">
+                    <h6 class="m-0 font-weight-bold text-primary">Nilai Preferensi (10 Teratas)</h6>
+                </div>
+                <div class="card-body">
+                    @if ($chartLabels->isEmpty())
+                        <p class="text-muted mb-0">Grafik muncul setelah matriks keputusan terisi.</p>
+                    @else
+                        <div style="position: relative; height: 320px;">
+                            <canvas id="grafikPeringkat"></canvas>
+                        </div>
+                    @endif
+                </div>
+            </div>
+        </div>
 
-    <!-- Custom scripts for all pages-->
-    <script src="{{ asset('assetadmin/js/sb-admin-2.min.js') }}"></script>
+        <div class="col-xl-5 col-lg-5">
+            <div class="card shadow mb-4">
+                <div class="card-header py-3 d-flex justify-content-between align-items-center">
+                    <h6 class="m-0 font-weight-bold text-primary">Prioritas Teratas</h6>
+                    <a href="/tabel-rangking" class="small">Lihat semua</a>
+                </div>
+                <div class="card-body">
+                    @forelse ($rangking->take(5) as $row)
+                        <div class="d-flex justify-content-between align-items-center border-bottom py-2">
+                            <div>
+                                <span class="badge badge-primary mr-2">{{ $row->ranking }}</span>
+                                {{ $row->nama_alternatif }}
+                            </div>
+                            <span class="text-gray-600 small">{{ $row->nilai_preferensi }}</span>
+                        </div>
+                    @empty
+                        <p class="text-muted mb-0">Belum ada hasil perangkingan.</p>
+                    @endforelse
+                </div>
+            </div>
+        </div>
+    </div>
+@endsection
 
-    <!-- Page level plugins -->
-    <script src="{{ asset('assetadmin/vendor/chart.js/Chart.min.js') }}"></script>
-    <script src="{{ asset('assetadmin/vendor/datatables/jquery.dataTables.min.js') }}"></script>
-    <script src="{{ asset('assetadmin/vendor/datatables/dataTables.bootstrap4.min.js') }}"></script>
-
-    <!-- Page level custom scripts -->
-    <script src="{{ asset('assetadmin/js/demo/chart-area-demo.js')}}"></script>
-    <script src="{{ asset('assetadmin/js/demo/chart-pie-demo.js') }}"></script>
-    <script src="{{ asset('assetadmin/js/demo/datatables-demo.js') }}"></script>
-
-</body>
-
-</html>
+@push('scripts')
+    @if ($chartLabels->isNotEmpty())
+        <script src="{{ asset('assetadmin/vendor/chart.js/Chart.min.js') }}"></script>
+        <script>
+            new Chart(document.getElementById('grafikPeringkat'), {
+                type: 'bar',
+                data: {
+                    labels: @json($chartLabels),
+                    datasets: [{
+                        label: 'Nilai preferensi',
+                        data: @json($chartValues),
+                        backgroundColor: '#4e73df',
+                        hoverBackgroundColor: '#2e59d9'
+                    }]
+                },
+                options: {
+                    maintainAspectRatio: false,
+                    legend: { display: false },
+                    scales: {
+                        xAxes: [{ ticks: { maxRotation: 60, minRotation: 30 } }],
+                        yAxes: [{ ticks: { beginAtZero: false } }]
+                    }
+                }
+            });
+        </script>
+    @endif
+@endpush

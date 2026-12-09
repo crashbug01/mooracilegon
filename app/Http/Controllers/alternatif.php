@@ -4,58 +4,40 @@ namespace App\Http\Controllers;
 
 use App\Models\tabelAlternatif;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 
 class alternatif extends Controller
 {
+    private function rules(): array
+    {
+        return [
+            'nama_alternatif' => ['required', 'string', 'max:250'],
+            'alamat' => ['required', 'string', 'max:250'],
+        ];
+    }
+
     public function storealternatif(Request $request)
     {
-        $validatedData = $request->validate([
-            'nama_alternatif' => 'required|string',
-            'alamat' => 'required|string',
-        ]);
+        tabelAlternatif::create($request->validate($this->rules()));
 
-        // ambil id tertinggi
-        $maxId = DB::table('alternatif')->max('id_alternatif');
-
-        // tentukan id baru
-        $newId = $maxId ? $maxId + 1 : 1;
-
-        // buat data alternatif dengan id manual
-        $alternatif = tabelAlternatif::create([
-            'id_alternatif' => $newId,
-            'nama_alternatif' => $request->input('nama_alternatif'),
-            'alamat' => $request->input('alamat'),
-        ]);
-
-        if ($alternatif) {
-            return redirect('/tabel-alternatif')->with('success', 'Alternatif berhasil ditambahkan');
-        } else {
-            return redirect('/form-alternatif')->with('error', 'Alternatif gagal ditambahkan');
-        }
+        return redirect('/tabel-alternatif')->with('success', 'Alternatif berhasil ditambahkan.');
     }
 
     public function editalternatif(tabelAlternatif $alternatif)
     {
-        return view("admin.edits.alternatif", ['alternatif' => $alternatif]);
+        return view('admin.edits.alternatif', ['alternatif' => $alternatif]);
     }
 
     public function updatealternatif(Request $request, tabelAlternatif $alternatif)
     {
-        $request->validate([
-            'nama_alternatif' => 'required',
-            'alamat' => 'required',
-        ]);
+        $alternatif->update($request->validate($this->rules()));
 
-        $input = $request->all();
-
-        $alternatif->update($input);
-        return redirect('/tabel-alternatif');
+        return redirect('/tabel-alternatif')->with('success', 'Alternatif berhasil diperbarui.');
     }
 
     public function destroyalternatif(tabelAlternatif $alternatif)
     {
-        $alternatif->delete();
-        return redirect('/tabel-alternatif');
+        $alternatif->delete(); // nilai di matriks keputusan ikut terhapus (cascade)
+
+        return redirect('/tabel-alternatif')->with('success', 'Alternatif berhasil dihapus.');
     }
 }

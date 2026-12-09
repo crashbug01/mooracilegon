@@ -10,7 +10,7 @@ class tabelKriteria extends Model
     use HasFactory;
     protected $table = 'kriteria';
     protected $primaryKey = 'id_kriteria';
-    protected $fillable = ['id_kriteria', 'nama_kriteria', 'bobot', 'sifat'];
+    protected $fillable = ['nama_kriteria', 'bobot', 'sifat'];
 
     public function mKeputusan()
     {

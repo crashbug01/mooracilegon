@@ -179,48 +179,10 @@
 </head>
 
 <body>
-    <section id="navbar">
-        <nav class="navbar navbar-expand-lg navbar-light" style="margin-top: 0">
-            <div class="container">
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-                    data-bs-target="#navbarTogglerDemo02" aria-controls="navbarTogglerDemo02" aria-expanded="false"
-                    aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div id="navbar-imgWrapper" class="col">
-                    <a class="navbar-brand" href="#">
-                        <img id="logo-dindikbud"
-                            src="{{ asset('assetadmin/asset/logo_dindikbud-removebg-preview.png') }}" alt="Logo"
-                            class="d-inline-block align-text-top" />
-                    </a>
-                </div>
-                <!-- <div id="navbar-menusWrapper" class="col"> -->
-                <ul class="nav justify-content-end navbar-nav collapse navbar-collapse" id="navbarTogglerDemo02">
-                    <li id="navbar-menusWrapper-beranda" class="nav-item">
-                        <a class="nav-link active" aria-current="page" href="/" style="font-weight: 500">BERANDA</a>
-                    </li>
-                    <li id="navbar-menusWrapper-informasi" class="nav-item">
-                        <a class="nav-link active" href="/information" style="font-weight: 500">INFORMASI</a>
-                    </li>
-                    <li id="navbar-menusWrapper-kontakKami" class="nav-item">
-                        <a class="nav-link active" href="/contact" style="font-weight: 500">KONTAK KAMI</a>
-                    </li>
-                    <li id="navbar-menusWrapper-masuk" class="nav-item">
-                        <a class="nav-link active" href="/login"
-                            style="font-weight: 500; color: rgba(65, 188, 197, 1)">MASUK</a>
-                    </li>
-                    <li id="navbar-menusWrapper-daftar" class="nav-item">
-                        <a class="nav-link active" href="/signup" style="font-weight: 500">DAFTAR</a>
-                    </li>
-                </ul>
-                <!-- </div> -->
-            </div>
-        </nav>
-        <hr style="height: 5px; background-color: #ff4000; opacity: 0.75; margin-top: 0; margin-bottom: 0" />
-    </section>
+    @include('user.partials.navbar', ['active' => 'login'])
     <!-- <section id="content"> -->
     <section id="content"
-        style="background-image: url('/ca8e3_sejarah-dan-filosofi-tugu-baja-landmark-kota-cilegon-desainernya-dari-pandeglang.jpg'); background-size: 100% 100%; background-position: center center; background-repeat: no-repeat">
+        style="background-image: url('{{ asset('assetadmin/asset/ca8e3_sejarah-dan-filosofi-tugu-baja-landmark-kota-cilegon-desainernya-dari-pandeglang.jpg') }}'); background-size: 100% 100%; background-position: center center; background-repeat: no-repeat">
         <div class="container contentWrapper">
             <div class="row">
                 <div class="col-md-6 d-flex flex-column align-items-center justify-content-center">
@@ -236,25 +198,42 @@
                 </div>
                 <div class="col-md-2"></div>
                 <div id="formLogin" class="col-md">
-                    <div class="row">
-                        <h2 id="formLogin-label">MASUK</h2>
-                    </div>
-                    <div class="form-floating mt-3 mb-3 row">
-                        <input type="email" class="form-control" id="floatingInput" placeholder="name@example.com" />
-                        <label id="email" for="floatingInput" style="color: black">Email</label>
-                    </div>
-                    <div class="form-floating mb-4 row">
-                        <input type="password" class="form-control" id="floatingPassword" placeholder="Password" />
-                        <label id="password" for="floatingPassword" style="color: black">Password</label>
-                    </div>
-                    <div id="formLogin-buttonLogin" class="row">
-                        <button id="formLogin-buttonLogin-Login" type="button" class="btn btn-secondary">
-                            <strong> Login </strong>
-                        </button>
-                    </div>
-                    <div id="formLogin-textSignUp" class="row" style="margin-top: 1rem">
-                        <p>Belum punya akun? <a href="/signup">Daftar</a></p>
-                    </div>
+                    <form method="POST" action="{{ route('login.attempt') }}">
+                        @csrf
+                        <div class="row">
+                            <h2 id="formLogin-label">MASUK</h2>
+                        </div>
+                        @if (session('success'))
+                            <div class="alert alert-success py-2 small">{{ session('success') }}</div>
+                        @endif
+                        @if ($errors->any())
+                            <div class="alert alert-danger py-2 small">{{ $errors->first() }}</div>
+                        @endif
+                        <div class="form-floating mt-3 mb-3 row">
+                            <input type="email" class="form-control" id="floatingInput" name="email"
+                                value="{{ old('email') }}" placeholder="name@example.com" required autofocus />
+                            <label id="email" for="floatingInput" style="color: black">Email</label>
+                        </div>
+                        <div class="form-floating mb-3 row">
+                            <input type="password" class="form-control" id="floatingPassword" name="password"
+                                placeholder="Password" required />
+                            <label id="password" for="floatingPassword" style="color: black">Password</label>
+                        </div>
+                        <div class="form-check mb-3 text-start">
+                            <input class="form-check-input" type="checkbox" name="remember" id="remember" value="1" />
+                            <label class="form-check-label" for="remember">Ingat saya</label>
+                        </div>
+                        <div id="formLogin-buttonLogin" class="row">
+                            <button id="formLogin-buttonLogin-Login" type="submit" class="btn btn-secondary">
+                                <strong> Login </strong>
+                            </button>
+                        </div>
+                        @if (config('esekolahku.registration'))
+                            <div id="formLogin-textSignUp" class="row" style="margin-top: 1rem">
+                                <p>Belum punya akun? <a href="{{ route('signup') }}">Daftar</a></p>
+                            </div>
+                        @endif
+                    </form>
                 </div>
             </div>
         </div>

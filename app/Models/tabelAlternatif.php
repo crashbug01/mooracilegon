@@ -10,7 +10,7 @@ class tabelAlternatif extends Model
     use HasFactory;
     protected $table = 'alternatif';
     protected $primaryKey = 'id_alternatif';
-    protected $fillable = ['id_alternatif', 'nama_alternatif', 'alamat'];
+    protected $fillable = ['nama_alternatif', 'alamat'];
 
     public function mKeputusan()
     {

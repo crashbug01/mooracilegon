@@ -282,41 +282,9 @@
 </head>
 
 <body>
-    <section id="navbar">
-        <nav class="navbar navbar-expand-lg navbar-light">
-            <div class="container">
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
-                    data-bs-target="#navbarTogglerDemo02" aria-controls="navbarTogglerDemo02" aria-expanded="false"
-                    aria-label="Toggle navigation">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div id="navbar-imgWrapper" class="col">
-                    <a class="navbar-brand" href="#">
-                        <img id="logo-dindikbud"
-                            src="{{ asset('assetadmin/asset/logo_dindikbud-removebg-preview.png') }}" alt="Logo"
-                            class="d-inline-block align-text-top" />
-                    </a>
-                </div>
-                <!-- <div id="navbar-menusWrapper" class="col"> -->
-                <ul class="nav justify-content-end navbar-nav collapse navbar-collapse" id="navbarTogglerDemo02">
-                    <li id="navbar-menusWrapper-beranda" class="nav-item">
-                        <a class="nav-link active" aria-current="page" href="/" style="font-weight: 500">BERANDA</a>
-                    </li>
-                    <li id="navbar-menusWrapper-informasi" class="nav-item">
-                        <a class="nav-link active" href="/information" style="font-weight: 500">INFORMASI</a>
-                    </li>
-                    <li id="navbar-menusWrapper-kontakKami" class="nav-item">
-                        <a class="nav-link active" href="/contact"
-                            style="font-weight: 500; color: rgba(65, 188, 197, 1)">KONTAK KAMI</a>
-                    </li>
-                </ul>
-                <!-- </div> -->
-            </div>
-        </nav>
-        <hr style="height: 5px; background-color: #ff4000; opacity: 0.75; margin-top: 0; margin-bottom: 0" />
-    </section>
+    @include('user.partials.navbar', ['active' => 'contact'])
     <section id="content"
-        style="background-image: url('/landmark\ cilegon\ ke3.jpg'); background-size: 100% 100%; background-position: center center; background-repeat: no-repeat text-align: center; margin-top: 8rem;">
+        style="background-image: url('{{ asset('assetadmin/asset/landmark-cilegon-ke3.jpg') }}'); background-size: 100% 100%; background-position: center center; background-repeat: no-repeat; text-align: center; margin-top: 8rem;">
         <div class="container">
             <div class="row">
                 <div id="content-title" class="col">

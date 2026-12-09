@@ -3,21 +3,21 @@
 namespace Database\Seeders;
 
 use App\Models\User;
-// use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
     /**
-     * Seed the application's database.
+     * Membuat akun administrator awal (aman dijalankan berulang).
+     * Data contoh tersedia terpisah: php artisan db:seed --class=DemoDataSeeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        $admin = config('esekolahku.admin');
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        User::firstOrCreate(
+            ['email' => $admin['email']],
+            ['name' => $admin['name'], 'password' => $admin['password']],
+        );
     }
 }
