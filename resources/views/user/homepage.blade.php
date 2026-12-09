@@ -184,7 +184,7 @@
 <body>
     @include('user.partials.navbar', ['active' => 'home'])
     <section id="content"
-        style="background-image: url('{{ asset('assetadmin/asset/ca8e3_sejarah-dan-filosofi-tugu-baja-landmark-kota-cilegon-desainernya-dari-pandeglang.jpg') }}'); background-size: 100% 100%; background-position: center center; background-repeat: no-repeat text-align: center; margin-top: 8rem;">
+        style="background-image: url('{{ asset('assetadmin/asset/ca8e3_sejarah-dan-filosofi-tugu-baja-landmark-kota-cilegon-desainernya-dari-pandeglang.jpg') }}'); background-size: 100% 100%; background-position: center center; background-repeat: no-repeat; text-align: center; margin-top: 8rem;">
         <div class="container">
             <div id="content-contents" class="row justify-content-center">
                 <div class="col-md-8">
